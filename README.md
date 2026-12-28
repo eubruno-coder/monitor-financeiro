@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/readme-banner.svg" alt="MONITOR FINANCEIRO — SHEETS DATA · WEB DASHBOARD" width="100%"></p>
+
 # Monitor Financeiro
 
 > Dashboard web estático para leitura e visualização de dados tabulares publicados em uma planilha Google Sheets.
@@ -23,7 +25,28 @@
 - [Roadmap](#roadmap)
 - [Status](#status)
 
+- [Visão visual](#visao-visual)
 ---
+
+## Visão visual
+
+### Fluxo de dados
+
+O dashboard consome uma fonte publicada para leitura. A planilha deve conter somente informações apropriadas para divulgação: a V1 não possui autenticação nem camada de servidor para proteger dados privados.
+
+### Arquitetura e fluxo
+
+```mermaid
+flowchart LR
+  SHEET["Google Sheets · aba publicada"] --> CSV["CSV / endpoint de leitura"]
+  CSV --> JS["JavaScript no navegador"]
+  JS --> DASH["Dashboard responsivo"]
+  TIMER["Atualização periódica"] --> JS
+  USER["Atualização manual"] --> JS
+```
+
+---
+
 
 ## Objetivo
 
