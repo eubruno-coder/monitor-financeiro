@@ -8,6 +8,23 @@
 
 ---
 
+## Navegação
+
+- [Objetivo](#objetivo)
+- [Funcionalidades documentadas](#funcionalidades-documentadas)
+- [Tecnologias](#tecnologias)
+- [Arquitetura atual](#arquitetura-atual)
+- [Fluxo de dados](#fluxo-de-dados)
+- [Configuração da fonte](#configuracao-da-fonte)
+- [Atualização e falhas](#atualizacao-e-falhas)
+- [Limitações da V1](#limitacoes-da-v1)
+- [Executar localmente](#executar-localmente)
+- [Publicação](#publicacao)
+- [Roadmap](#roadmap)
+- [Status](#status)
+
+---
+
 ## Objetivo
 
 O **Monitor Financeiro** demonstra como consumir dados tabulares publicados no Google Sheets e apresentá-los em um dashboard responsivo, sem manter um backend próprio na versão atual.
