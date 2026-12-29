@@ -1,18 +1,142 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0e1524">
+<meta name="theme-color" content="#f6f7f9">
 <meta name="description" content="Acompanhamento financeiro de parcelas e pagamentos com Google Sheets.">
 <title>Monitor Financeiro • Visão geral</title>
+<script>
+try{var t=localStorage.getItem("mf-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}
+</script>
 <style>
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef3fb;background:#0e1524;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh}button,select{font:inherit}button{cursor:pointer}a{color:#8bbdff}.wrap{max-width:1180px;margin:0 auto;padding:32px 22px 70px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}.eyebrow{color:#7eaefa;letter-spacing:.17em;font-size:.72rem;font-weight:800;text-transform:uppercase}h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:.45rem 0 .5rem;letter-spacing:-.045em}h2{margin:0 0 .25rem;font-size:1.06rem}.sub,.dim{color:#9aaac3}.sub{margin:0;max-width:660px;line-height:1.55}.right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{font-size:.8rem;font-weight:700;border:1px solid #3c4a63;padding:9px 12px;border-radius:100px;color:#b9c6db}.pill.good{border-color:#215c4b;color:#7ce2b4;background:#10332c}.pill.bad{border-color:#784b36;color:#ffbe90;background:#35251c}.button{border:1px solid #334660;background:#1f3048;color:#eff5ff;border-radius:11px;padding:10px 14px;font-weight:650}.button:hover{background:#293d5b}.layout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}.metric,.panel{background:linear-gradient(150deg,#17233a,#151e30);border:1px solid #2c3b53;border-radius:17px;box-shadow:0 8px 28px #00000014}.metric{padding:21px 20px}.metric .label{font-size:.8rem;color:#a8b8d0}.metric strong{display:block;font-size:clamp(1.4rem,2.6vw,1.95rem);letter-spacing:-.04em;margin-top:12px}.metric small{display:block;color:#879ab6;margin-top:7px}.paidText{color:#77e1b1}.pendingText{color:#ffcb87}.panel{padding:22px;margin-top:18px}.line{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.progress{background:#29374c;overflow:hidden;border-radius:50px;height:11px;margin:22px 0 11px}.progress>div{background:linear-gradient(90deg,#2eaa83,#79e6b6);width:0;height:100%;transition:width .3s}.filters{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.field{display:flex;flex-direction:column;gap:6px;min-width:160px}.field label{font-size:.77rem;color:#a9b8cf}.field select{appearance:none;background:#18253a;border:1px solid #394961;border-radius:10px;color:#eef3ff;padding:11px 33px 11px 12px}.tableWrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th{color:#8fa5bf;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid #34435b;padding:13px 12px}td{padding:14px 12px;border-bottom:1px solid #29384d;font-size:.91rem}tr:last-child td{border-bottom:0}.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:6px 10px;border-radius:99px;background:#3a3027;color:#ffd098}.tag.paid{background:#173b32;color:#7fe8ba}.alert{border:1px solid #785136;background:#30261f;color:#ffce9f;padding:13px 15px;border-radius:12px;margin-top:18px;line-height:1.55}footer{color:#8294ac;font-size:.78rem;margin-top:22px;line-height:1.5}.empty{padding:24px;color:#a0b0c9;text-align:center}@media(max-width:850px){.layout{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:510px){.wrap{padding:24px 14px 40px}.layout{gap:10px}.metric{padding:17px 13px}.metric strong{font-size:1.38rem}.panel{padding:17px 14px}.field{flex:1;min-width:135px}header .right{width:100%}td,th{padding:12px 8px;font-size:.83rem}}@media(prefers-reduced-motion:reduce){.progress>div{transition:none}}
-.debtsHeading{margin:28px 0 12px}.debtGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.debtCard{background:linear-gradient(155deg,#19263d,#141e30);border:1px solid #33435c;border-radius:17px;padding:19px;min-width:0}.debtCard h3{margin:0;font-size:1.03rem}.debtCard .small{font-size:.78rem;color:#9caec7}.debtNumbers{display:flex;justify-content:space-between;gap:12px;margin:18px 0 8px}.debtNumbers strong{display:block;font-size:1.15rem;margin-top:5px}.debtProgress{height:7px;border-radius:10px;background:#2d3b51;overflow:hidden;margin:14px 0 16px}.debtProgress>div{height:100%;background:#70dab0}.installments{display:grid;gap:7px}.installment{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;border:1px solid #2c3c53;border-radius:9px;padding:9px 10px;font-size:.82rem}.installment .amount{font-variant-numeric:tabular-nums}.debtToggle{width:100%;margin-top:12px;background:#21314a;color:#d7e5f9;border:1px solid #344864;border-radius:9px;padding:9px;font-weight:650}.debtToggle:hover{background:#2b4060}@media(max-width:1000px){.debtGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.debtGrid{grid-template-columns:1fr}}.monthlyMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.monthlyMetrics>div{background:#101b2c;border:1px solid #2c3c53;border-radius:12px;padding:16px}.monthlyMetrics span{font-size:.78rem}.monthlyMetrics strong{display:block;font-size:1.3rem;margin-top:9px;letter-spacing:-.03em}.monthlyNote{font-size:.78rem;margin:15px 0 0;line-height:1.5}@media(max-width:650px){.monthlyMetrics{grid-template-columns:1fr}}</style>
+:root{
+  --bg:#f6f7f9;--surface:#ffffff;--surface-2:#fafbfc;
+  --border:#dde2e8;--border-soft:#e8ecf1;
+  --text:#1a2230;--dim:#5b6a7d;--faint:#8494a7;
+  --accent:#166e4f;--accent-bg:#e7f3ed;
+  --amber:#96600a;--amber-bg:#fbf2df;
+  --danger:#9c3d1e;--danger-bg:#fbeee8;
+  --focus:#166e4f;
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--text);background:var(--bg);font-synthesis:none;
+}
+:root[data-theme="dark"]{
+  --bg:#14181f;--surface:#1b2029;--surface-2:#171c24;
+  --border:#2c333f;--border-soft:#242b36;
+  --text:#e8ecf2;--dim:#9aa6b5;--faint:#77848f;
+  --accent:#4db58a;--accent-bg:#17352a;
+  --amber:#e0b36a;--amber-bg:#38301d;
+  --danger:#eda183;--danger-bg:#3a2721;
+  --focus:#4db58a;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
+button,select{font:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+
+/* Cabeçalho */
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.eyebrow{color:var(--dim);letter-spacing:.08em;font-size:.72rem;font-weight:600;text-transform:uppercase}
+h1{font-size:1.55rem;font-weight:650;margin:.3rem 0 .35rem;letter-spacing:-.01em}
+h2{margin:0 0 .2rem;font-size:1rem;font-weight:650}
+.sub,.dim{color:var(--dim)}
+.sub{margin:0;max-width:620px;line-height:1.5;font-size:.92rem}
+.right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px}
+.pill{font-size:.78rem;font-weight:600;border:1px solid var(--border);padding:6px 10px;border-radius:6px;color:var(--dim);background:var(--surface)}
+.pill.good{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+.pill.bad{border-color:var(--danger);color:var(--danger);background:var(--danger-bg)}
+.button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:7px 12px;font-weight:600;font-size:.88rem}
+.button:hover{background:var(--surface-2);border-color:var(--faint)}
+
+/* Faixa de indicadores */
+.layout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.metric{padding:16px 18px}
+.metric+.metric{border-left:1px solid var(--border-soft)}
+.metric .label{font-size:.78rem;color:var(--dim)}
+.metric strong{display:block;font-size:1.45rem;font-weight:650;letter-spacing:-.01em;margin-top:6px;font-variant-numeric:tabular-nums}
+.metric small{display:block;color:var(--faint);margin-top:4px;font-size:.8rem}
+.paidText{color:var(--accent)}
+.pendingText{color:var(--amber)}
+
+/* Painéis */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px;margin-top:16px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.line .dim{font-size:.86rem}
+#percent{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.progress{background:var(--border-soft);overflow:hidden;border-radius:4px;height:8px;margin:16px 0 10px}
+.progress>div{background:var(--accent);width:0;height:100%;transition:width .3s}
+small.dim{font-size:.8rem}
+
+/* Filtros e tabelas */
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 6px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:160px}
+.field label{font-size:.76rem;color:var(--dim);font-weight:600}
+.field select{appearance:none;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 30px 8px 10px;font-size:.9rem}
+.tableWrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th{color:var(--dim);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);padding:10px 10px}
+td{padding:10px;border-bottom:1px solid var(--border-soft);font-size:.9rem}
+tbody tr:hover{background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td:nth-child(3),th:nth-child(3){text-align:right}
+.monthlyTable td:nth-child(2),.monthlyTable th:nth-child(2){text-align:right}
+.monthlyTable td:nth-child(3),.monthlyTable th:nth-child(3){text-align:left}
+.tag{display:inline-block;font-size:.74rem;font-weight:600;padding:3px 8px;border-radius:4px;background:var(--amber-bg);color:var(--amber)}
+.tag.paid{background:var(--accent-bg);color:var(--accent)}
+.alert{border:1px solid var(--danger);background:var(--danger-bg);color:var(--danger);padding:12px 14px;border-radius:8px;margin-top:16px;line-height:1.5;font-size:.9rem}
+footer{color:var(--faint);font-size:.78rem;margin-top:20px;line-height:1.55}
+.empty{padding:22px;color:var(--dim);text-align:center;font-size:.9rem}
+
+/* Planejamento mensal */
+.monthlyMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:16px 0;border:1px solid var(--border-soft);border-radius:8px;overflow:hidden}
+.monthlyMetrics>div{background:var(--surface-2);padding:14px 16px}
+.monthlyMetrics>div+div{border-left:1px solid var(--border-soft)}
+.monthlyMetrics span{font-size:.78rem}
+.monthlyMetrics strong{display:block;font-size:1.2rem;font-weight:650;margin-top:5px;font-variant-numeric:tabular-nums}
+.monthlyNote{font-size:.78rem;margin:14px 0 0;line-height:1.5}
+
+/* Dívidas */
+.debtsHeading{margin:26px 0 12px}
+.debtGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.debtCard{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:17px;min-width:0}
+.debtCard h3{margin:0 0 3px;font-size:.98rem;font-weight:650}
+.debtCard .small{font-size:.78rem;color:var(--dim)}
+.debtNumbers{display:flex;justify-content:space-between;gap:12px;margin:15px 0 6px}
+.debtNumbers strong{display:block;font-size:1.08rem;font-weight:650;margin-top:3px;font-variant-numeric:tabular-nums}
+.debtProgress{height:6px;border-radius:3px;background:var(--border-soft);overflow:hidden;margin:12px 0 14px}
+.debtProgress>div{height:100%;background:var(--accent)}
+.installments{display:grid;gap:0;border-top:1px solid var(--border-soft)}
+.installment{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;border-bottom:1px solid var(--border-soft);padding:8px 2px;font-size:.83rem}
+.installment .amount{font-variant-numeric:tabular-nums;text-align:right}
+.debtToggle{width:100%;margin-top:12px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px;font-weight:600;font-size:.86rem}
+.debtToggle:hover{background:var(--surface-2)}
+
+@media(max-width:1000px){.debtGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){
+  .layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric:nth-child(3){border-left:0}
+  .metric:nth-child(n+3){border-top:1px solid var(--border-soft)}
+}
+@media(max-width:650px){.debtGrid{grid-template-columns:1fr}.monthlyMetrics{grid-template-columns:1fr}.monthlyMetrics>div+div{border-left:0;border-top:1px solid var(--border-soft)}}
+@media(max-width:510px){
+  .wrap{padding:20px 14px 40px}
+  .metric{padding:14px}
+  .metric strong{font-size:1.22rem}
+  .panel{padding:16px 14px}
+  .field{flex:1;min-width:135px}
+  header .right{width:100%}
+  td,th{padding:9px 7px;font-size:.84rem}
+}
+@media(prefers-reduced-motion:reduce){.progress>div{transition:none}}
+</style>
 </head>
 <body>
 <main class="wrap">
-<header><div><div class="eyebrow">Controle pessoal</div><h1>Monitor Financeiro</h1><p class="sub">Acompanhe suas dívidas e o planejamento mensal em áreas separadas. Os pagamentos são registrados exclusivamente no Google Sheets.</p></div><div class="right"><span id="connection" class="pill">Acesso protegido</span><button id="login" class="button" type="button">Entrar com Google</button><button id="logout" class="button" type="button" hidden>Sair</button><button id="refresh" class="button" type="button">↻ Atualizar</button></div></header>
+<header><div><div class="eyebrow">Controle pessoal</div><h1>Monitor Financeiro</h1><p class="sub">Acompanhe suas dívidas e o planejamento mensal em áreas separadas. Os pagamentos são registrados exclusivamente no Google Sheets.</p></div><div class="right"><span id="connection" class="pill">Acesso protegido</span><button id="login" class="button" type="button">Entrar com Google</button><button id="logout" class="button" type="button" hidden>Sair</button><button id="refresh" class="button" type="button">Atualizar</button><button id="themeToggle" class="button" type="button" aria-pressed="false">Tema escuro</button></div></header>
 <section id="authNotice" class="panel"><h2>Seus dados estão protegidos</h2><p class="sub">Entre com uma conta Google que tenha permissão para visualizar a planilha. O monitor não publica dados financeiros nem solicita permissão de edição.</p><p class="dim" id="authHelp">Para ativar o login, configure o Client ID OAuth em config.js.</p></section><div id="privateContent" hidden><section class="layout" aria-label="Indicadores financeiros">
 <div class="metric"><span class="label">Total das dívidas</span><strong id="total">—</strong><small>Parcelas registradas</small></div>
 <div class="metric"><span class="label">Total pago</span><strong class="paidText" id="paid">—</strong><small id="paidCount">—</small></div>
@@ -24,11 +148,30 @@
 <section class="panel" aria-label="Planejamento mensal">
 <div class="line"><div><h2>Planejamento mensal</h2><div class="dim">Resumo mês a mês informado na planilha — não integra o total das dívidas</div></div><span class="pill">Resumo independente</span></div>
 <div class="monthlyMetrics"><div><span class="dim">Total dos meses listados</span><strong id="monthlyTotal">—</strong></div><div><span class="dim">Meses confirmados como pagos</span><strong id="monthlyPaid">—</strong></div><div><span class="dim">Meses sem confirmação</span><strong id="monthlyPending">—</strong></div></div>
-<div class="tableWrap"><table><thead><tr><th>Mês</th><th>Total previsto</th><th>Situação</th></tr></thead><tbody id="monthlyRows"></tbody></table><div id="monthlyEmpty" class="empty" hidden>Nenhum resumo mensal encontrado na planilha.</div></div>
+<div class="tableWrap"><table class="monthlyTable"><thead><tr><th>Mês</th><th>Total previsto</th><th>Situação</th></tr></thead><tbody id="monthlyRows"></tbody></table><div id="monthlyEmpty" class="empty" hidden>Nenhum resumo mensal encontrado na planilha.</div></div>
 <p class="dim monthlyNote">Os valores deste quadro são informativos e não entram no total das dívidas. “Pendente” significa apenas que o mês não está marcado como Pago na planilha.</p>
 </section><section aria-label="Dívidas separadas"><div class="line debtsHeading"><div><h2>Minhas dívidas</h2><div class="dim">Cada compromisso com seu próprio histórico de parcelas</div></div><span class="dim" id="debtCount">0 grupos</span></div><div id="debtGrid" class="debtGrid"></div></section>
 <section class="panel"><div class="line"><div><h2>Parcelas e pagamentos</h2><div class="dim">Filtre os lançamentos conforme sua necessidade</div></div><span class="dim" id="shown">0 resultados</span></div><div class="filters"><div class="field"><label for="group">Grupo</label><select id="group"><option value="all">Todos os grupos</option></select></div><div class="field"><label for="statusFilter">Situação</label><select id="statusFilter"><option value="all">Todas as parcelas</option><option value="paid">Pagas</option><option value="pending">Pendentes</option></select></div><div class="field"><label for="month">Mês</label><select id="month"><option value="all">Todos os meses</option></select></div></div><div class="tableWrap"><table><thead><tr><th scope="col">Grupo</th><th scope="col">Mês</th><th scope="col">Valor</th><th scope="col">Situação</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Nenhuma parcela corresponde aos filtros selecionados.</div></div></section>
 <footer>Somente visualização. “Pendente” significa que não existe confirmação “Pago” na planilha; não indica necessariamente atraso. Como o mês pode se repetir em anos diferentes, o filtro mensal reúne todos os anos. O acesso aos dados depende da autorização da conta Google e das permissões da planilha.</footer></div>
 </main>
+<script>
+(function(){
+  var btn=document.getElementById("themeToggle");
+  function sync(){
+    var dark=document.documentElement.dataset.theme==="dark";
+    btn.textContent=dark?"Tema claro":"Tema escuro";
+    btn.setAttribute("aria-pressed",dark?"true":"false");
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute("content",dark?"#14181f":"#f6f7f9");
+  }
+  btn.addEventListener("click",function(){
+    var next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+    document.documentElement.dataset.theme=next;
+    try{localStorage.setItem("mf-theme",next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script><script src="config.js"></script><script src="app.js"></script>
 </body></html>
